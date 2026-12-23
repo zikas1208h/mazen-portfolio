@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mazen Hossam — Building Faster Systems</title>
+  <meta name="description" content="Mazen Hossam is a Cairo-based backend, native mobile, and algorithms engineer building low-latency matching engines, concurrency-safe booking platforms, and production TypeScript systems.">
+  <meta name="theme-color" content="#000000">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' mailto: https://wa.me;">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta property="og:title" content="Mazen Hossam — Backend, Native Mobile &amp; Algorithmic Systems">
+  <meta property="og:description" content="Monochrome engineering portfolio featuring Meridian Freight (1.90M ops/s), Specialty Clinic OS, and Pilates Studio OS.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" charset="UTF-8" defer></script>
+  <script src="./previews.js" charset="UTF-8" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- STARK FULL-WIDTH HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a class="brand" href="#top" aria-label="Mazen Hossam Home">
+          <svg class="brand-glyph" width="40" height="24" viewBox="0 0 40 24" fill="none" aria-hidden="true">
+            <path d="M2 20V4L10 13L18 4V20" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"/>
+            <path d="M24 4V20M38 4V20M24 12H38" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/>
+          </svg>
+          <span class="brand-word pixel">MH</span>
+        </a>
+        <span class="clock-pill mono" title="Live Cairo time (Africa/Cairo)">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>CAI</span>
+          <span id="cairo-clock">--:--:--</span>
+        </span>
+      </div>
+
+      <nav class="site-nav mono" aria-label="Primary">
+        <a class="nav-link" href="#systems">SYSTEMS</a>
+        <a class="nav-link" href="#how-why">HOW &amp; WHY</a>
+        <a class="nav-link" href="#repositories">WORK</a>
+        <a class="nav-link" href="#services">SERVICES</a>
+        <a class="nav-link" href="#contact">CONTACT</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="theme-toggle"
+          class="mono-btn mono"
+          aria-label="Invert light or dark theme"
+          aria-pressed="false"
+        >
+          <span class="theme-label">INVERT</span>
+        </button>
+        <button
+          type="button"
+          class="btn-outline btn-sm mono desktop-wa"
+          data-contact-action="whatsapp"
+        >
+          WHATSAPP <span aria-hidden="true">&nearr;</span>
+        </button>
+        <button
+          type="button"
+          id="menu-toggle"
+          class="menu-btn mono"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="menu-drawer"
+        >
+          <span>MENU</span>
+          <span class="menu-bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div id="scroll-progress" class="scroll-progress"></div>
+    </div>
+  </header>
+
+  <!-- FULL-HEIGHT MONOCHROME SLIDE-OUT MENU DRAWER -->
+  <div id="menu-backdrop" class="menu-backdrop" hidden></div>
+  <aside id="menu-drawer" class="menu-drawer" aria-label="Full navigation" hidden>
+    <div class="drawer-top mono">
+      <span>INDEX // MAZEN HOSSAM</span>
+      <button type="button" id="menu-close" class="mono-btn mono" aria-label="Close navigation menu">CLOSE &times;</button>
+    </div>
+    <nav class="drawer-nav">
+      <a class="drawer-link" href="#systems"><span class="drawer-idx mono">01</span><span class="pixel">SYSTEMS</span><span aria-hidden="true">&nearr;</span></a>
+      <a class="drawer-link" href="#how-why"><span class="drawer-idx mono">02</span><span class="pixel">HOW &amp; WHY</span><span aria-hidden="true">&nearr;</span></a>
+      <a class="drawer-link" href="#repositories"><span class="drawer-idx mono">03</span><span class="pixel">MORE WORK</span><span aria-hidden="true">&nearr;</span></a>
+      <a class="drawer-link" href="#services"><span class="drawer-idx mono">04</span><span class="pixel">SERVICES</span><span aria-hidden="true">&nearr;</span></a>
+      <a class="drawer-link" href="#stack"><span class="drawer-idx mono">05</span><span class="pixel">TECH STACK</span><span aria-hidden="true">&nearr;</span></a>
+      <a class="drawer-link" href="#contact"><span class="drawer-idx mono">06</span><span class="pixel">CONTACT</span><span aria-hidden="true">&nearr;</span></a>
+    </nav>
+    <div class="drawer-foot mono">
+      <button type="button" class="drawer-contact-btn mono" data-contact-action="whatsapp">WhatsApp (Protected) &nearr;</button>
+      <button type="button" class="drawer-contact-btn mono" data-contact-action="email">Email (Protected) &nearr;</button>
+      <a href="https://github.com/zikas1208h" target="_blank" rel="noopener noreferrer">github.com/zikas1208h &nearr;</a>
+    </div>
+  </aside>
+
+  <main id="main">
+    <!-- HERO: FULL-VIEWPORT 50/50 SPLIT -->
+    <section class="hero">
+      <div class="hero-left">
+        <div class="hero-eyebrow mono">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>CAIRO, EGYPT (UTC+2) // BACKEND &middot; NATIVE APPS &middot; ALGORITHMS</span>
+        </div>
+
+        <h1 class="hero-title pixel" id="hero-headline" aria-label="Building Faster Systems">
+          <span class="scramble-line" data-text="BUILDING">BUILDING</span>
+          <span class="scramble-line" data-text="FASTER">FASTER</span>
+          <span class="scramble-line" data-text="SYSTEMS">SYSTEMS</span>
+        </h1>
+
+        <p class="hero-lead">
+          Backend engines, bilingual native mobile apps, and custom algorithms engineered to hold up under load. Built from Cairo for Egypt, GCC, and global teams.
+        </p>
+
+        <div class="hero-actions">
+          <button type="button" class="btn-invert mono" data-preview="meridian">
+            <span>LAUNCH LIVE DEMOS</span>
+            <span class="btn-arrow" aria-hidden="true">&#9654;</span>
+          </button>
+          <a class="btn-outline mono" href="#systems">
+            <span>EXPLORE SYSTEMS</span>
+            <span class="btn-arrow" aria-hidden="true">&nearr;</span>
+          </a>
+          <button
+            type="button"
+            class="btn-ghost-line mono"
+            data-contact-action="whatsapp"
+          >
+            <span>WHATSAPP</span>
+            <span class="btn-arrow" aria-hidden="true">&nearr;</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-right" id="hero-visual-stage">
+        <div class="hero-reticle" id="hero-reticle" aria-hidden="true" hidden>
+          <span class="reticle-x"></span>
+          <span class="reticle-y"></span>
+          <span id="reticle-coords" class="reticle-coords mono">X:000 Y:000</span>
+        </div>
+        <div class="hero-art-wrap" id="hero-art-tilt">
+          <img
+            src="./assets/hero-sculpture.png"
+            alt="Monochrome 3D render of floating chrome wireframe cubes and translucent crystal icosahedron on pitch black"
+            class="hero-art"
+            width="1024"
+            height="1024"
+          >
+        </div>
+        <div class="hero-hud mono" aria-hidden="true">
+          <span>CAI 30.04&deg;N 31.24&deg;E</span>
+          <span class="sep">&middot;</span>
+          <span>1.90M OPS/S</span>
+          <span class="sep">&middot;</span>
+          <span>P99 2.00 &micro;S</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / FLAGSHIP PROJECT SHOWCASES (ex8.tech KASSETA-INSPIRED BANDS) -->
+    <section id="systems" class="systems-section" aria-label="Flagship systems">
+      <!-- SHOWCASE 01: MERIDIAN FREIGHT -->
+      <article class="showcase" aria-labelledby="proj-meridian-title" data-reveal>
+        <div class="showcase-grid">
+          <div class="showcase-rail mono" aria-hidden="true">
+            <span>FLAGSHIP 01 &mdash; ALGORITHMS</span>
+          </div>
+
+          <div class="showcase-media">
+            <button type="button" class="art-frame art-trigger" data-preview="meridian" aria-label="Launch Meridian Freight interactive preview">
+              <img
+                src="./assets/meridian-freight.png"
+                alt="High-contrast monochrome photograph of stacked intermodal shipping containers and aligned freight semi-trucks inside a dark maritime container port terminal at night"
+                class="project-art"
+                loading="lazy"
+                width="896"
+                height="1152"
+              >
+              <span class="art-badge mono">[ INTERACTIVE SANDBOX &#9654; ]</span>
+            </button>
+          </div>
+
+          <div class="showcase-body">
+            <div class="showcase-head">
+              <h2 id="proj-meridian-title" class="showcase-title">MERIDIAN FREIGHT</h2>
+              <div class="short-rule" aria-hidden="true"></div>
+            </div>
+
+            <dl class="meta-list">
+              <div class="meta-row">
+                <dt>
+                  <svg class="meta-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5L13.5 4.7V11.3L8 14.5L2.5 11.3V4.7L8 1.5Z" stroke="currentColor" stroke-width="1.2"/><path d="M8 8L13.5 4.7M8 8V14.5M8 8L2.5 4.7" stroke="currentColor" stroke-width="1.1"/></svg>
+                  <span>Stack:</span>
+                </dt>
+                <dd>Node.js 24 Native TypeScript &middot; 0 Runtime Deps &middot; RFC 6455 WS &middot; Docker CI</dd>
+              </div>
+              <div class="meta-row">
+                <dt>
+                  <svg class="meta-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="4" r="2" stroke="currentColor" stroke-width="1.2"/><circle cx="4" cy="12" r="2" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="12" r="2" stroke="currentColor" stroke-width="1.2"/><path d="M7 5.7L5 10.3M9 5.7L11 10.3M6 12H10" stroke="currentColor" stroke-width="1.1"/></svg>
+                  <span>Type:</span>
+                </dt>
+                <dd>Price-Time Priority Matching Engine &amp; Spatial Freight Dispatch Tower</dd>
+              </div>
+              <div class="meta-row">
+                <dt>
+                  <svg class="meta-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 12.5L5.5 8.5L8.5 10.5L14 4" stroke="currentColor" stroke-width="1.2"/><path d="M11 4H14V7" stroke="currentColor" stroke-width="1.2"/></svg>
+                  <span>Benchmarks:</span>
+                </dt>
+                <dd class="mono">1.90M ops/s &middot; p99 2.00 &micro;s &middot; 482.1&times; vs naive sorted array</dd>
+              </div>
+              <div class="meta-row">
+                <dt>
+                  <svg class="meta-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.2"/><path d="M8 7.2V11.2M8 4.8V5.1" stroke="currentColor" stroke-width="1.3" stroke-linecap="square"/></svg>
+                  <span>Description:</span>
+                </dt>
+                <dd>Zero-dependency single-threaded engine matching shipper load bids with carrier trucks across <code>CAI &rarr; ALX</code>, <code>RUH &rarr; JED</code>, and <code>DXB &rarr; DAM</code> with binary CRC32 WAL compaction, atomic snapshots, and deterministic <code>SHA-256</code> crash recovery.</dd>
+              </div>
+            </dl>
+
+            <div class="showcase-actions">
+              <button type="button" class="btn-invert mono" data-preview="meridian">
+                <span>LAUNCH LIVE PREVIEW</span>
+                <span aria-hidden="true">&#9654;</span>
+              </button>
+              <a
+                class="btn-outline btn-sm mono"
+                href="https://github.com/zikas1208h/meridian-freight"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>REPOSITORY</span>
+                <span aria-hidden="true">&nearr;</span>
+              </a>
+              <button
+                type="button"
+                class="link-underline mono detail-toggle"
+                aria-expanded="false"
+                aria-controls="detail-meridian"
+              >
+                DETAILED INFORMATION
+              </button>
+            </div>
+          </div>
+
+          <!-- Decorative Wireframe Blueprint Bleeding Right -->
+          <div class="showcase-wire" aria-hidden="true">
+            <svg class="wire-svg" viewBox="0 0 180 340" fill="none">
+              <rect x="28" y="18" width="160" height="304" stroke="currentColor" stroke-width="1"/>
+              <line x1="28" y1="60" x2="188" y2="60" stroke="currentColor" stroke-width="1"/>
+              <line x1="28" y1="170" x2="188" y2="170" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>
+              <rect x="44" y="80" width="96" height="12" stroke="currentColor" stroke-width="1"/>
+              <rect x="44" y="102" width="128" height="12" stroke="currentColor" stroke-width="1"/>
+              <rect x="44" y="124" width="76" height="12" stroke="currentColor" stroke-width="1"/>
+              <rect x="44" y="146" width="112" height="12" stroke="currentColor" stroke-width="1"/>
+              <rect x="44" y="190" width="118" height="12" stroke="currentColor" stroke-width="1"/>
+              <rect x="44" y="212" width="88" height="12" stroke="currentColor" stroke-width="1"/>
+              <rect x="44" y="234" width="134" height="12" stroke="currentColor" stroke-width="1"/>
+              <rect x="44" y="256" width="64" height="12" stroke="currentColor" stroke-width="1"/>
+              <path d="M16 170H28" stroke="currentColor" stroke-width="1" class="svg-flow"/>
+              <circle cx="14" cy="170" r="3" stroke="currentColor" stroke-width="1"/>
+              <line x1="44" y1="292" x2="168" y2="292" stroke="currentColor" stroke-width="1" class="svg-flow"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Expandable Details Drawer: Meridian Freight -->
+        <div id="detail-meridian" class="detail-drawer" hidden>
+          <div class="detail-inner">
+            <div class="diagram-frame">
+              <div class="diagram-caption mono">
+                <span>PROCESS TOPOLOGY &amp; DETERMINISTIC MATCHING PIPELINE</span>
+                <span><span class="live-dot" aria-hidden="true"></span> LIVE FLOW</span>
+              </div>
+              <svg class="arch-svg" viewBox="0 0 1120 220" role="img" aria-label="Meridian Freight architecture diagram showing Control Tower UI connected via REST and WebSocket to Gateway Process and isolated Engine Child Process with Ring Buffer, Binary CRC32 WAL, RB-Tree Limit Order Book, and Latency Histogram.">
+                <defs>
+                  <marker id="arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" class="svg-arrow"></path>
+                  </marker>
+                </defs>
+                <rect x="16" y="50" width="218" height="106" class="svg-box"/>
+                <text x="32" y="76" class="svg-tag">CLIENT</text>
+                <text x="32" y="98" class="svg-title">Spatial Control Tower</text>
+                <text x="32" y="118" class="svg-sub">Web Mercator Vector GIS</text>
+                <text x="32" y="136" class="svg-sub">L2 Spot Ladder + Telemetry</text>
+
+                <rect x="294" y="50" width="214" height="106" class="svg-box"/>
+                <text x="310" y="76" class="svg-tag">GATEWAY</text>
+                <text x="310" y="98" class="svg-title">HTTP + WS Gateway</text>
+                <text x="310" y="118" class="svg-sub">Hand-crafted RFC 6455</text>
+                <text x="310" y="136" class="svg-sub">25 Hz Telemetry &amp; Chaos</text>
+
+                <rect x="570" y="14" width="534" height="192" class="svg-group"/>
+                <text x="588" y="36" class="svg-tag-strong">ISOLATED ENGINE CHILD PROCESS (SINGLE-THREADED)</text>
+                <circle cx="1084" cy="32" r="3.5" class="svg-pulse"/>
+
+                <rect x="588" y="52" width="236" height="62" class="svg-box-inner"/>
+                <text x="602" y="76" class="svg-title-sm">LMAX-Style Ring Buffer</text>
+                <text x="602" y="95" class="svg-sub">65,536 pre-allocated slots</text>
+
+                <rect x="850" y="52" width="236" height="62" class="svg-box-inner"/>
+                <text x="864" y="76" class="svg-title-sm">48B Binary CRC32 WAL</text>
+                <text x="864" y="95" class="svg-sub">Atomic .snap + SHA-256</text>
+
+                <rect x="588" y="128" width="236" height="62" class="svg-box-inner"/>
+                <text x="602" y="152" class="svg-title-sm">Limit Order Book</text>
+                <text x="602" y="171" class="svg-sub">RB-Tree + Intrusive DLL + Map</text>
+
+                <rect x="850" y="128" width="236" height="62" class="svg-box-inner"/>
+                <text x="864" y="152" class="svg-title-sm">O(1) Latency Histogram</text>
+                <text x="864" y="171" class="svg-sub">Fixed-point integer cents</text>
+
+                <line x1="234" y1="103" x2="292" y2="103" class="svg-line svg-flow" marker-end="url(#arr-m)" marker-start="url(#arr-m)"/>
+                <text x="263" y="93" text-anchor="middle" class="svg-edge">REST/WS</text>
+                <line x1="508" y1="103" x2="568" y2="103" class="svg-line-strong svg-flow-fast" marker-end="url(#arr-m)" marker-start="url(#arr-m)"/>
+                <text x="538" y="93" text-anchor="middle" class="svg-edge">IPC</text>
+                <line x1="824" y1="83" x2="848" y2="83" class="svg-line-strong svg-flow" marker-end="url(#arr-m)"/>
+                <line x1="706" y1="114" x2="706" y2="126" class="svg-line svg-flow" marker-end="url(#arr-m)"/>
+                <line x1="824" y1="159" x2="848" y2="159" class="svg-line-strong svg-flow" marker-end="url(#arr-m)"/>
+              </svg>
+            </div>
+
+            <div class="detail-split">
+              <div class="table-wrap">
+                <div class="sub-label mono">MEASURED BENCHMARKS (NODE.JS v24.18.0 win32 x64)</div>
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Workload</th>
+                      <th>Throughput</th>
+                      <th>Latency / Recovery</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Pure Matching + Ring Buffer <span class="muted">(200k orders, 113,947 trades)</span></td>
+                      <td class="mono">1,905,386 orders/s</td>
+                      <td class="mono">p50 1.00 &micro;s &middot; p99 2.00 &micro;s &middot; p99.9 5.00 &micro;s</td>
+                    </tr>
+                    <tr>
+                      <td>Matching + Binary CRC32 WAL <span class="muted">(100k orders, 4.58 MB)</span></td>
+                      <td class="mono">1,102,913 orders/s</td>
+                      <td class="mono">Replay 1.91M ev/s (52.21 ms) &middot; SHA-256 Match</td>
+                    </tr>
+                    <tr>
+                      <td>Atomic Binary Snapshot <span class="muted">(356 KB vs 4.58 MB)</span></td>
+                      <td class="mono">14.57 ms write</td>
+                      <td class="mono">9.232 ms cold recovery &middot; SHA-256 Match</td>
+                    </tr>
+                    <tr>
+                      <td>E2E Gateway <span class="muted">(2,000 HTTP + IPC + WAL + 20 live WS)</span></td>
+                      <td class="mono">658 req/s (0 err)</td>
+                      <td class="mono">p50 38.62 ms &middot; p99 59.31 ms &middot; SIGKILL 207.85 ms</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="race-box">
+                <div class="race-top">
+                  <div class="sub-label mono" style="margin:0;">10,000-LEVEL ORDER BOOK RACE (5,000 OPS)</div>
+                  <button type="button" id="race-btn" class="mono-btn mono">RUN VISUAL RACE (10K LEVELS)</button>
+                </div>
+                <div class="race-lane">
+                  <div class="race-meta mono">
+                    <span>RB-Tree + Intrusive DLL <span id="race-custom-badge" class="race-badge" hidden>DONE</span></span>
+                    <span id="race-custom-ms">0.47 ms (10.62M ops/s)</span>
+                  </div>
+                  <div class="bar-track"><div id="race-custom-bar" class="bar-fill" style="width:100%"></div></div>
+                </div>
+                <div class="race-lane">
+                  <div class="race-meta mono">
+                    <span>Naive Sorted Array <span id="race-naive-badge" class="race-badge race-badge-muted" hidden>DONE</span></span>
+                    <span id="race-naive-ms" class="muted">226.88 ms (482.1&times; slower)</span>
+                  </div>
+                  <div class="bar-track"><div id="race-naive-bar" class="bar-fill bar-muted" style="width:100%"></div></div>
+                </div>
+                <div class="race-footnote mono muted">
+                  1,000 levels: 70.4&times; (0.75 vs 52.88 ms) &middot; 5,000 levels: 146.6&times; (0.90 vs 131.36 ms)
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SHOWCASE 02: SPECIALTY CLINIC OS -->
+      <article class="showcase" aria-labelledby="proj-clinic-title" data-reveal>
+        <div class="showcase-grid">
+          <div class="showcase-rail mono" aria-hidden="true">
+            <span>FLAGSHIP 02 &mdash; CLINIC SAAS</span>
+          </div>
+
+          <div class="showcase-media">
+            <button type="button" class="art-frame art-trigger" data-preview="clinic" aria-label="Launch Specialty Clinic OS interactive preview">
+              <img
+                src="./assets/clinic-os.png"
+                alt="High-contrast monochrome photograph of a minimalist matte-black specialty clinic treatment chair under an overhead medical examination lamp with chrome instruments in the foreground"
+                class="project-art"
+                loading="lazy"
+                width="896"
+                height="1152"
+              >
+              <span class="art-badge mono">[ INTERACTIVE SANDBOX &#9654; ]</span>
+            </button>
+          </div>
+
+          <div class="showcase-body">
+            <div class="showcase-head">
+              <h2 id="proj-clinic-title" class="showcase-title">SPECIALTY CLINIC OS</h2>
+              <div class="short-rule" aria-hidden="true"></div>
+            </div>
+
+            <dl class="meta-list">
+              <div class="meta-row">
+                <dt>
+                  <svg class="meta-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5L13.5 4.7V11.3L8 14.5L2.5 11.3V4.7L8 1.5Z" stroke="currentColor" stroke-width="1.2"/><path d="M8 8L13.5 4.7M8 8V14.5M8 8L2.5 4.7" stroke="currentColor" stroke-width="1.1"/></svg>
+                  <span>Stack:</span>
+                </dt>
+                <dd>Expo React Native (EN/AR RTL) &middot; Next.js 14 &middot; NestJS &middot; PostgreSQL &middot; Redis &middot; BullMQ</dd>
+              </div>
+              <div class="meta-row">
+                <dt>
+                  <svg class="meta-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="4" r="2" stroke="currentColor" stroke-width="1.2"/><circle cx="4" cy="12" r="2" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="12" r="2" stroke="currentColor" stroke-width="1.2"/><path d="M7 5.7L5 10.3M9 5.7L11 10.3M6 12H10" stroke="currentColor" stroke-width="1.1"/></svg>
+                  <span>Type:</span>
+                </dt>
+                <dd>Multi-Branch Operating System (Dental, Dermatology, Physiotherapy)</dd>
+              </div>
+              <div class="meta-row">
+                <dt>
+                  <svg class="meta-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 12.5L5.5 8.5L8.5 10.5L14 4" stroke="currentColor" stroke-width="1.2"/><path d="M11 4H14V7" stroke="currentColor" stroke-width="1.2"/></svg>
+                  <span>Core / Engine:</span>
+                </dt>
+                <dd class="mono">EWMA Queue ETA &middot; 48h Deposit Gate &middot; Paymob HMAC-SHA512 &middot; WhatsApp Cloud</dd>
+              </div>
+              <div class="meta-row">
+                <dt>
+                  <svg class="meta-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.2"/><path d="M8 7.2V11.2M8 4.8V5.1" stroke="currentColor" stroke-width="1.3" stroke-linecap="square"/></svg>
+                  <span>Description:</span>
+                </dt>
+                <dd>Eliminates marketplace commissions on returning patients, automates consultation deposits and cancellation auto-fill, streams live SSE wait times, and reconciles desk Cash/POS/InstaPay closeouts with doctor commission splits.</dd>
+              </div>
+            </dl>
+
+            <div class="showcase-actions">
+              <button type="button" class="btn-invert mono" data-preview="clinic">
+                <span>LAUNCH LIVE PREVIEW</span>
+                <span aria-hidden="true">&#9654;</span>
+              </button>
+              <a
+                class="btn-outline btn-sm mono"
+                href="https://github.com/zikas1208h/clinic-os"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>REPOSITORY</span>
+                <span aria-hidden="true">&nearr;</span>
+              </a>
+              <button
+                type="button"
+                class="link-underline mono detail-toggle"
+                aria-expanded="false"
+                aria-controls="detail-clinic"
+              >
+                DETAILED INFORMATION
+              </button>
+            </div>
+          </div>
+
+          <div class="showcase-wire" aria-hidden="true">
+            <svg class="wire-svg" viewBox="0 0 180 340" fill="none">
+              <rect x="28" y="22" width="160" height="296" rx="18" stroke="currentColor" stroke-width="1"/>
+              <rect x="78" y="34" width="60" height="6" rx="3" stroke="currentColor" stroke-width="1"/>
+              <path d="M40 165H66L78 130L94 205L110 150L124 175L140 165H180" stroke="currentColor" stroke-width="1.1" class="svg-flow"/>
+              <line x1="44" y1="238" x2="160" y2="238" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+              <line x1="44" y1="258" x2="132" y2="258" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+              <line x1="44" y1="278" x2="148" y2="278" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+              <circle cx="94" cy="205" r="3" stroke="currentColor" stroke-width="1"/>
+            </svg>
+          </div>
+        </div>
+
+        <div id="detail-clinic" class="detail-drawer" hidden>
+          <div class="detail-inner">
+            <div class="diagram-frame">
+              <div class="diagram-caption mono">
+                <span>MONOREPO SERVICE &amp; EVENT ARCHITECTURE</span>
+                <span><span class="live-dot" aria-hidden="true"></span> SSE + QUEUE</span>
+              </div>
+              <svg class="arch-svg" viewBox="0 0 1120 220" role="img" aria-label="Specialty Clinic OS architecture showing Expo React Native Patient App and Next.js 14 Console connecting to NestJS REST and SSE API with EWMA ETA and Auto-Fill, PostgreSQL Prisma, Redis Locks, BullMQ sweeps, Paymob webhooks, and Meta WhatsApp Cloud API.">
+                <defs>
+                  <marker id="arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" class="svg-arrow"></path>
+                  </marker>
+                </defs>
+                <rect x="16" y="22" width="268" height="74" class="svg-box"/>
+                <text x="32" y="44" class="svg-tag">apps/clinic-mobile</text>
+                <text x="32" y="64" class="svg-title-sm">Expo React Native (iOS/Android)</text>
+                <text x="32" y="82" class="svg-sub">EN/AR RTL &middot; Live SSE Queue</text>
+
+                <rect x="16" y="120" width="268" height="74" class="svg-box"/>
+                <text x="32" y="142" class="svg-tag">apps/clinic-admin</text>
+                <text x="32" y="162" class="svg-title-sm">Next.js 14 Reception Console</text>
+                <text x="32" y="180" class="svg-sub">Closeout, Splits &amp; Visit Cards</text>
+
+                <rect x="358" y="34" width="336" height="150" class="svg-group"/>
+                <text x="376" y="56" class="svg-tag-strong">apps/api &middot; NESTJS REST + SSE</text>
+                <circle cx="676" cy="52" r="3.5" class="svg-pulse"/>
+                <rect x="376" y="68" width="300" height="44" class="svg-box-inner"/>
+                <text x="390" y="88" class="svg-title-sm">EWMA Queue ETA &amp; Auto-Fill</text>
+                <text x="390" y="104" class="svg-sub">packages/shared pure domain logic</text>
+                <rect x="376" y="124" width="300" height="44" class="svg-box-inner"/>
+                <text x="390" y="144" class="svg-title-sm">+20 OTP Auth &amp; Ledger Guards</text>
+                <text x="390" y="160" class="svg-sub">IDOR scoping &middot; 409/400 invariants</text>
+
+                <rect x="768" y="20" width="336" height="54" class="svg-box"/>
+                <text x="784" y="42" class="svg-title-sm">PostgreSQL + Prisma ORM</text>
+                <text x="784" y="60" class="svg-sub">Visits, balances &amp; audit logs</text>
+
+                <rect x="768" y="84" width="336" height="54" class="svg-box"/>
+                <text x="784" y="106" class="svg-title-sm">Redis Locks + BullMQ Sweeps</text>
+                <text x="784" y="124" class="svg-sub">24h release &amp; replay idempotency</text>
+
+                <rect x="768" y="148" width="336" height="54" class="svg-box"/>
+                <text x="784" y="170" class="svg-title-sm">Paymob + Meta WhatsApp Cloud</text>
+                <text x="784" y="188" class="svg-sub">HMAC-SHA512 webhooks &amp; alerts</text>
+
+                <line x1="284" y1="59" x2="356" y2="88" class="svg-line svg-flow" marker-end="url(#arr-c)"/>
+                <line x1="284" y1="157" x2="356" y2="128" class="svg-line svg-flow" marker-end="url(#arr-c)"/>
+                <line x1="694" y1="78" x2="766" y2="47" class="svg-line svg-flow" marker-end="url(#arr-c)"/>
+                <line x1="694" y1="110" x2="766" y2="111" class="svg-line-strong svg-flow-fast" marker-end="url(#arr-c)"/>
+                <line x1="694" y1="142" x2="766" y2="175" class="svg-line svg-flow" marker-end="url(#arr-c)"/>
+              </svg>
+            </div>
+
+            <div class="detail-split">
+              <div class="detail-box">
+                <div class="sub-label mono">ALGORITHMIC &amp; OPERATIONAL MECHANICS</div>
+                <ul class="clean-list">
+                  <li><strong>EWMA Rolling Queue ETA:</strong> Updates live wait times per <code>(doctor, procedure)</code>, unlocks SSE tracking 2 hours pre-visit, and sends WhatsApp + push alerts when a doctor finishes early.</li>
+                  <li><strong>Cancellation Auto-Fill Scorer:</strong> Ranks waitlisted patients by procedure duration compatibility, priority score, reliability, and wait time and offers freed slots automatically.</li>
+                  <li><strong>48h Deposit Gate &amp; 24h Sweep:</strong> Immediate Paymob deposit inside 48h; 24h grace window with automated BullMQ release sweeps for farther dates.</li>
+                </ul>
+              </div>
+              <div class="detail-box">
+                <div class="sub-label mono">SECURITY &amp; FINANCIAL INTEGRITY</div>
+                <ul class="clean-list">
+                  <li>Server-authoritative Paymob pricing and timing-safe <code>HMAC-SHA512</code> webhooks with distributed replay idempotency locks.</li>
+                  <li>Desk <code>CASH</code>, <code>POS_CARD</code>, and <code>INSTAPAY</code> closeout reconciling per-doctor <code>commissionPct</code> splits with <code>400</code> over-collection and <code>409</code> double-booking guards.</li>
+                  <li>Strict IDOR scoping, Egyptian <code>+20</code> OTP &amp; IP rate-limit lockouts, JWT session revocation, magic-byte receipt checks, and owner audit trail (<code>GET /payments/audit-logs</code>).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SHOWCASE 03: PILATES STUDIO OS -->
+      <article class="showcase" aria-labelledby="proj-pilates-title" data-reveal>
+        <div class="showcase-grid">
+          <div class="showcase-rail mono" aria-hidden="true">
+            <span>FLAGSHIP 03 &mdash; STUDIO SAAS</span>
+          </div>
+
+          <div class="showcase-media">
+            <button type="button" class="art-frame art-trigger" data-preview="pilates" aria-label="Launch Pilates Studio OS interactive preview">
+              <img
+                src="./assets/pilates-studio-os.png"
+                alt="High-contrast monochrome architectural photograph of a row of modern matte-black and brushed-steel Reformer Pilates machines inside a dark minimalist studio"
+                class="project-art"
+                loading="lazy"
+                width="896"
+                height="1152"
+              >
+              <span class="art-badge mono">[ INTERACTIVE SANDBOX &#9654; ]</span>
+            </button>
+          </div>
+
+          <div class="showcase-body">
+            <div class="showcase-head">
+              <h2 id="proj-pilates-title" class="showcase-title">PILATES STUDIO OS</h2>
+              <div class="short-rule" aria-hidden="true"></div>
+            </div>
+
+            <dl class="meta-list">
+              <div class="meta-row">
+                <dt>
+                  <svg class="meta-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5L13.5 4.7V11.3L8 14.5L2.5 11.3V4.7L8 1.5Z" stroke="currentColor" stroke-width="1.2"/><path d="M8 8L13.5 4.7M8 8V14.5M8 8L2.5 4.7" stroke="currentColor" stroke-width="1.1"/></svg>
+                  <span>Stack:</span>
+                </dt>
+                <dd>Expo React Native (EN/AR RTL) &middot; Next.js 14 &middot; NestJS &middot; PostgreSQL &middot; Redis &middot; BullMQ</dd>
+              </div>
+              <div class="meta-row">
+                <dt>
+                  <svg class="meta-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="4" r="2" stroke="currentColor" stroke-width="1.2"/><circle cx="4" cy="12" r="2" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="12" r="2" stroke="currentColor" stroke-width="1.2"/><path d="M7 5.7L5 10.3M9 5.7L11 10.3M6 12H10" stroke="currentColor" stroke-width="1.1"/></svg>
+                  <span>Type:</span>
+                </dt>
+                <dd>Concurrency-Safe Booking, Credit Ledger &amp; Studio Retention Platform</dd>
+              </div>
+              <div class="meta-row">
+                <dt>
+                  <svg class="meta-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 12.5L5.5 8.5L8.5 10.5L14 4" stroke="currentColor" stroke-width="1.2"/><path d="M11 4H14V7" stroke="currentColor" stroke-width="1.2"/></svg>
+                  <span>Core / Engine:</span>
+                </dt>
+                <dd class="mono">Redis Mutex &middot; 10m Cascading Waitlist &middot; 12h Cutoff &middot; InstaPay Anti-Fraud</dd>
+              </div>
+              <div class="meta-row">
+                <dt>
+                  <svg class="meta-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.2"/><path d="M8 7.2V11.2M8 4.8V5.1" stroke="currentColor" stroke-width="1.3" stroke-linecap="square"/></svg>
+                  <span>Description:</span>
+                </dt>
+                <dd>Protects finite reformer/mat capacity under simultaneous tap storms, automates 10-minute cascading waitlist offers, verifies InstaPay receipts against duplicate references, and detects churn risk via 14d vs 28d attendance velocity.</dd>
+              </div>
+            </dl>
+
+            <div class="showcase-actions">
+              <button type="button" class="btn-invert mono" data-preview="pilates">
+                <span>LAUNCH LIVE PREVIEW</span>
+                <span aria-hidden="true">&#9654;</span>
+              </button>
+              <a
+                class="btn-outline btn-sm mono"
+                href="https://github.com/zikas1208h/pilates-studio-os"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>REPOSITORY</span>
+                <span aria-hidden="true">&nearr;</span>
+              </a>
+              <button
+                type="button"
+                class="link-underline mono detail-toggle"
+                aria-expanded="false"
+                aria-controls="detail-pilates"
+              >
+                DETAILED INFORMATION
+              </button>
+            </div>
+          </div>
+
+          <div class="showcase-wire" aria-hidden="true">
+            <svg class="wire-svg" viewBox="0 0 180 340" fill="none">
+              <circle cx="132" cy="170" r="108" stroke="currentColor" stroke-width="1"/>
+              <circle cx="132" cy="170" r="78" stroke="currentColor" stroke-width="1" stroke-dasharray="6 5" class="svg-flow"/>
+              <circle cx="132" cy="170" r="46" stroke="currentColor" stroke-width="1"/>
+              <line x1="24" y1="170" x2="180" y2="170" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+              <line x1="132" y1="42" x2="132" y2="298" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+              <circle cx="132" cy="170" r="6" stroke="currentColor" stroke-width="1"/>
+            </svg>
+          </div>
+        </div>
+
+        <div id="detail-pilates" class="detail-drawer" hidden>
+          <div class="detail-inner">
+            <div class="diagram-frame">
+              <div class="diagram-caption mono">
+                <span>MUTEX CAPACITY GUARD &amp; CASCADING WAITLIST FLOW</span>
+                <span><span class="live-dot" aria-hidden="true"></span> MUTEX + TTL</span>
+              </div>
+              <svg class="arch-svg" viewBox="0 0 1120 220" role="img" aria-label="Pilates Studio OS architecture showing Expo Member App and Next.js 14 Studio Console calling NestJS API with Redis Per-Session Mutex Locks, Atomic PostgreSQL Credit Ledger, BullMQ 10-minute Cascading Waitlist, and Paymob plus InstaPay Anti-Fraud.">
+                <defs>
+                  <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" class="svg-arrow"></path>
+                  </marker>
+                </defs>
+                <rect x="16" y="22" width="268" height="74" class="svg-box"/>
+                <text x="32" y="44" class="svg-tag">apps/pilates-mobile</text>
+                <text x="32" y="64" class="svg-title-sm">Expo Member App (EN/AR)</text>
+                <text x="32" y="82" class="svg-sub">10m Waitlist &middot; 16w Heatmap</text>
+
+                <rect x="16" y="120" width="268" height="74" class="svg-box"/>
+                <text x="32" y="142" class="svg-tag">apps/pilates-admin</text>
+                <text x="32" y="162" class="svg-title-sm">Next.js 14 Studio Console</text>
+                <text x="32" y="180" class="svg-sub">Check-In, Churn &amp; Approvals</text>
+
+                <rect x="358" y="34" width="336" height="150" class="svg-group"/>
+                <text x="376" y="56" class="svg-tag-strong">apps/api &middot; NESTJS BOOKING CORE</text>
+                <circle cx="676" cy="52" r="3.5" class="svg-pulse"/>
+                <rect x="376" y="68" width="300" height="44" class="svg-box-inner"/>
+                <text x="390" y="88" class="svg-title-sm">Per-Session Redis Mutex</text>
+                <text x="390" y="104" class="svg-sub">Prevents reformer tap-storm races</text>
+                <rect x="376" y="124" width="300" height="44" class="svg-box-inner"/>
+                <text x="390" y="144" class="svg-title-sm">Atomic Credit Ledger + Churn</text>
+                <text x="390" y="160" class="svg-sub">12h cutoff &middot; 14d vs 28d velocity</text>
+
+                <rect x="768" y="20" width="336" height="54" class="svg-box"/>
+                <text x="784" y="42" class="svg-title-sm">PostgreSQL Transactions</text>
+                <text x="784" y="60" class="svg-sub">Pack balances, claims &amp; refunds</text>
+
+                <rect x="768" y="84" width="336" height="54" class="svg-box"/>
+                <text x="784" y="106" class="svg-title-sm">BullMQ 10m TTL Cascade</text>
+                <text x="784" y="124" class="svg-sub">Auto-advances #1 &rarr; #2 waitlist</text>
+
+                <rect x="768" y="148" width="336" height="54" class="svg-box"/>
+                <text x="784" y="170" class="svg-title-sm">InstaPay + Paymob + WhatsApp</text>
+                <text x="784" y="188" class="svg-sub">Magic-byte receipts &amp; 409 dedupe</text>
+
+                <line x1="284" y1="59" x2="356" y2="88" class="svg-line svg-flow" marker-end="url(#arr-p)"/>
+                <line x1="284" y1="157" x2="356" y2="128" class="svg-line svg-flow" marker-end="url(#arr-p)"/>
+                <line x1="694" y1="78" x2="766" y2="47" class="svg-line svg-flow" marker-end="url(#arr-p)"/>
+                <line x1="694" y1="110" x2="766" y2="111" class="svg-line-strong svg-flow-fast" marker-end="url(#arr-p)"/>
+                <line x1="694" y1="142" x2="766" y2="175" class="svg-line svg-flow" marker-end="url(#arr-p)"/>
+              </svg>
+            </div>
+
+            <div class="detail-split">
+              <div class="detail-box">
+                <div class="sub-label mono">CONCURRENCY &amp; RETENTION</div>
+                <ul class="clean-list">
+                  <li><strong>Mutex Capacity Locks &amp; Atomic Ledger:</strong> Per-session Redis mutex prevents reformer overbooking during simultaneous tap storms; deductions, refunds, and claims execute inside atomic DB transactions.</li>
+                  <li><strong>10-Minute Cascading Waitlist:</strong> Waitlist #1 receives an exclusive 10-minute claim window over WhatsApp + push; expired offers automatically cascade to #2 via BullMQ TTL sweeps.</li>
+                  <li><strong>Churn-Risk Detector:</strong> Compares 14-day attendance velocity against 28-day baselines and expiring packs with 1-click WhatsApp nudges.</li>
+                </ul>
+              </div>
+              <div class="detail-box">
+                <div class="sub-label mono">INSTAPAY &amp; PAYMOB ANTI-FRAUD</div>
+                <ul class="clean-list">
+                  <li>Private magic-byte verified receipt images served behind short-lived HMAC-signed URLs (or S3/R2).</li>
+                  <li>Normalized duplicate InstaPay reference blocking (<code>409 Conflict</code>) and lock-guarded concurrent approval protection.</li>
+                  <li>Configurable <code>12h</code> late-cancel cutoff, server-authoritative Paymob pricing, replay idempotency, JWT revocation, and Docker/Railway/Render specs.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 02 / HOW & WHY? (50/50 SPLIT WITH KINETIC MODULAR LATTICE CANVAS) -->
+    <section id="how-why" class="how-section">
+      <div class="how-visual">
+        <canvas id="modular-canvas" role="img" aria-label="Interactive monochrome interlocking geometric node lattice reacting to pointer movement"></canvas>
+      </div>
+      <div class="how-copy" data-reveal>
+        <h2 class="showcase-title">HOW &amp; WHY?</h2>
+        <div class="short-rule" aria-hidden="true"></div>
+        <p class="how-lead">
+          I build software around deterministic state, explicit invariants, and real latency measurements. Whether it is a zero-dependency matching engine or a bilingual clinic app running Paymob and WhatsApp in Cairo, the goal is identical: clear architecture that stays fast and predictable after launch.
+        </p>
+        <div class="how-links mono">
+          <a class="link-underline" href="#stack">Read verified tech stack</a>
+          <a class="link-underline" href="#repositories">Inspect 2 additional repos</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- EQUAL 4-COLUMN PIXEL-FONT MEASURED PROOF BAND -->
+    <section class="stats-band" aria-label="Measured engineering metrics">
+      <div class="stat-cell">
+        <div class="stat-num pixel" data-count="1.9" data-decimals="1" data-suffix="M/s">1.9M/s</div>
+        <div class="stat-label">core matching throughput</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num pixel" data-count="482" data-decimals="0" data-suffix="&times;">482&times;</div>
+        <div class="stat-label">RB-Tree speedup at 10k depth</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num pixel" data-count="2" data-decimals="0" data-suffix="&micro;s">2&micro;s</div>
+        <div class="stat-label">p99 core match latency</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num pixel" data-count="5" data-decimals="0" data-suffix="">5</div>
+        <div class="stat-label">public production repos</div>
+      </div>
+    </section>
+
+    <!-- 03 / ADDITIONAL REPOSITORIES (EQUAL 2-COL) -->
+    <section id="repositories" class="band-section">
+      <div class="band-head" data-reveal>
+        <div class="mono band-idx">03 / SUPPORTING WORK</div>
+        <h2 class="showcase-title">ADDITIONAL REPOSITORIES</h2>
+      </div>
+      <div class="repo-grid">
+        <article class="repo-card" data-reveal>
+          <div class="repo-meta mono">
+            <span>REPO A</span>
+            <span class="muted">Node.js &middot; Express &middot; MongoDB</span>
+          </div>
+          <h3>
+            <a class="repo-link" href="https://github.com/zikas1208h/login-and-register-with-otp" target="_blank" rel="noopener noreferrer">
+              OTP Authentication Service v2.0 <span aria-hidden="true">&nearr;</span>
+            </a>
+          </h3>
+          <p>
+            Hardened authentication API implementing CSPRNG 6-digit OTPs stored as salted <code>HMAC-SHA256</code> hashes with <code>crypto.timingSafeEqual</code>, brute-force &amp; resend lockouts, 256-bit rotating refresh sessions with token-family reuse revocation, recursive NoSQL sanitization, and automated <code>node:test</code> coverage.
+          </p>
+          <div class="tag-row mono">
+            <span>HMAC-SHA256</span>
+            <span>TOKEN ROTATION</span>
+            <span>GITHUB CI</span>
+          </div>
+        </article>
+
+        <article class="repo-card" data-reveal>
+          <div class="repo-meta mono">
+            <span>REPO B</span>
+            <span class="muted">Python &middot; Time-Series &middot; Statistics</span>
+          </div>
+          <h3>
+            <a class="repo-link" href="https://github.com/zikas1208h/space-weather-solar-analytics" target="_blank" rel="noopener noreferrer">
+              Space Weather &amp; Solar Array Telemetry Analytics <span aria-hidden="true">&nearr;</span>
+            </a>
+          </h3>
+          <p>
+            End-to-end reproducible Python telemetry pipeline aligning 1-minute satellite solar panel power logs with 5-minute space weather telemetry, leak-free feature engineering, predictive modeling benchmarks, statistical validation suite, and a structured engineering decision log.
+          </p>
+          <div class="tag-row mono">
+            <span>REPRODUCIBLE</span>
+            <span>STATISTICAL VALIDATION</span>
+            <span>BENCHMARKING</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04 / FREELANCE SCOPES (EQUAL 3-COL) -->
+    <section id="services" class="band-section">
+      <div class="band-head" data-reveal>
+        <div class="mono band-idx">04 / CONTRACT &amp; FREELANCE</div>
+        <h2 class="showcase-title">SCOPES &amp; ENGAGEMENT</h2>
+      </div>
+      <div class="scope-grid">
+        <button type="button" class="scope-card scope-selectable is-selected" data-scope-select="mvp" aria-pressed="true" data-reveal>
+          <div class="mono muted scope-idx">SCOPE 01 &middot; CLICK TO INSPECT</div>
+          <h3>Mobile App + Backend MVP</h3>
+          <p>Complete delivery from schema to live app: Expo React Native (iOS/Android, EN/AR RTL), NestJS/Node REST or SSE API, PostgreSQL + Prisma, and Next.js admin console.</p>
+          <div class="mono scope-fit">Startups, clinics, studios &amp; local brands</div>
+        </button>
+
+        <button type="button" class="scope-card scope-selectable" data-scope-select="integrations" aria-pressed="false" data-reveal>
+          <div class="mono muted scope-idx">SCOPE 02 &middot; CLICK TO INSPECT</div>
+          <h3>Payments, WhatsApp &amp; APIs</h3>
+          <p>Paymob HMAC-SHA512 webhook verification, InstaPay receipt workflows, Stripe, Meta WhatsApp Cloud API notifications, <code>+20</code> OTP auth, and BullMQ background sweeps.</p>
+          <div class="mono scope-fit">Businesses automating manual workflows</div>
+        </button>
+
+        <button type="button" class="scope-card scope-selectable" data-scope-select="algorithms" aria-pressed="false" data-reveal>
+          <div class="mono muted scope-idx">SCOPE 03 &middot; CLICK TO INSPECT</div>
+          <h3>Concurrency &amp; Custom Algorithms</h3>
+          <p>Redis distributed locks, atomic credit ledgers, slow API/query tuning, real-time WebSocket/SSE telemetry, and custom matching, scheduling, waitlist, or scoring engines.</p>
+          <div class="mono scope-fit">Product teams &amp; software agencies</div>
+        </button>
+      </div>
+      <div id="scope-blueprint" class="scope-blueprint" aria-live="polite">
+        <div class="bp-head">
+          <div>
+            <div id="bp-code" class="mono muted scope-idx">BLUEPRINT 01</div>
+            <h3 id="bp-title" class="bp-title">Mobile App + Backend MVP</h3>
+          </div>
+          <div class="bp-right">
+            <span id="bp-cadence" class="mono bp-cadence">2&ndash;4 weeks typical</span>
+            <button type="button" id="bp-use-btn" class="btn-invert btn-sm mono">USE THIS SCOPE IN BRIEF &searr;</button>
+          </div>
+        </div>
+        <div class="bp-cols">
+          <div>
+            <div class="sub-label mono">CONCRETE DELIVERABLES</div>
+            <ul id="bp-deliverables" class="clean-list"></ul>
+          </div>
+          <div>
+            <div class="sub-label mono">ARCHITECTURE MODULES INCLUDED</div>
+            <div id="bp-modules" class="tag-row mono"></div>
+          </div>
+        </div>
+      </div>
+      <div class="settlement-bar mono">
+        <span>EGYPT, GCC &amp; GLOBAL REMOTE</span>
+        <span class="sep">/</span>
+        <span>FIXED-SCOPE MILESTONES OR AGENCY BENCH</span>
+        <span class="sep">/</span>
+        <span>INSTAPAY (EGP) &amp; INTERNATIONAL TRANSFERS</span>
+      </div>
+    </section>
+
+    <!-- 05 / VERIFIED TECH STACK (EQUAL 4-COL) -->
+    <section id="stack" class="band-section">
+      <div class="band-head" data-reveal>
+        <div class="mono band-idx">05 / VERIFIED TOOLING</div>
+        <h2 class="showcase-title">TECH STACK</h2>
+      </div>
+      <div class="stack-grid" data-reveal>
+        <div class="stack-col">
+          <h3 class="mono stack-head">BACKEND &amp; SYSTEMS</h3>
+          <ul>
+            <li>Node.js (v20 / v24 Native TS)</li>
+            <li>TypeScript &amp; JavaScript</li>
+            <li>NestJS &amp; Express</li>
+            <li>REST, SSE &amp; RFC 6455 WS</li>
+            <li>Python (Data Pipelines)</li>
+            <li>RB-Tree, DLL &amp; Ring Buffer</li>
+          </ul>
+        </div>
+        <div class="stack-col">
+          <h3 class="mono stack-head">MOBILE &amp; WEB</h3>
+          <ul>
+            <li>Expo / React Native</li>
+            <li>Bilingual EN / AR RTL</li>
+            <li>Next.js 14 &amp; React</li>
+            <li>Tailwind &amp; Vanilla HTML/CSS</li>
+            <li>Web Mercator Vector GIS</li>
+            <li>Monorepo Workspaces</li>
+          </ul>
+        </div>
+        <div class="stack-col">
+          <h3 class="mono stack-head">DATA &amp; CONCURRENCY</h3>
+          <ul>
+            <li>PostgreSQL &amp; Prisma ORM</li>
+            <li>MongoDB &amp; Mongoose</li>
+            <li>Redis (ioredis) Mutexes</li>
+            <li>BullMQ Queues &amp; TTL Sweeps</li>
+            <li>Binary CRC32 WAL + Snapshots</li>
+            <li>Atomic Ledger Transactions</li>
+          </ul>
+        </div>
+        <div class="stack-col">
+          <h3 class="mono stack-head">PAYMENTS, AUTH &amp; OPS</h3>
+          <ul>
+            <li>Paymob (HMAC-SHA512)</li>
+            <li>InstaPay Anti-Fraud Flows</li>
+            <li>Meta WhatsApp Cloud API</li>
+            <li>CSPRNG OTP &amp; JWT Rotation</li>
+            <li>Docker &amp; GitHub Actions</li>
+            <li>Vitest, Supertest &amp; <code>node:test</code></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 / CONTACT & BRIEF (EQUAL 50/50 SPLIT) -->
+    <section id="contact" class="band-section band-contact">
+      <div class="band-head" data-reveal>
+        <div class="mono band-idx">06 / GET IN TOUCH</div>
+        <h2 class="showcase-title">CONTACT</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-left" data-reveal>
+          <div class="channel-row-box">
+            <div class="mono channel-k">WHATSAPP / PHONE (ANTI-SCRAPER PROTECTED)</div>
+            <div class="channel-flex">
+              <span id="contact-phone-display" class="channel-v mono">+20 100 &bull;&bull;&bull; &bull;&bull;79</span>
+              <div class="channel-btn-group">
+                <button type="button" class="mono-btn mono" data-contact-action="whatsapp">WHATSAPP &nearr;</button>
+                <button type="button" class="mono-btn mono" data-contact-action="call">CALL</button>
+              </div>
+            </div>
+          </div>
+          <div class="channel-row-box">
+            <div class="mono channel-k">EMAIL (ANTI-SCRAPER PROTECTED)</div>
+            <div class="channel-flex">
+              <span id="contact-email-display" class="channel-v mono">z&bull;&bull;&bull;&bull;&bull;&bull;&bull;h@gmail.com</span>
+              <div class="channel-btn-group">
+                <button type="button" id="reveal-contact-btn" class="mono-btn mono">REVEAL</button>
+                <button type="button" id="copy-email-btn" class="mono-btn mono" data-contact-action="copy">COPY</button>
+              </div>
+            </div>
+            <div id="copy-status" class="copy-status mono" role="status" aria-live="polite"></div>
+          </div>
+          <div class="channel-row-box">
+            <div class="mono channel-k">PROFILES</div>
+            <div class="profile-links mono">
+              <a class="channel-v" href="https://github.com/zikas1208h" target="_blank" rel="noopener noreferrer">github.com/zikas1208h &nearr;</a>
+              <a class="channel-v" href="https://www.linkedin.com/in/mazen-hosam-441a562bb/" target="_blank" rel="noopener noreferrer">linkedin.com/in/mazen-hosam-441a562bb &nearr;</a>
+            </div>
+          </div>
+        </div>
+
+        <form id="brief-form" class="brief-form" novalidate data-reveal>
+          <div class="mono channel-k" style="margin-bottom:18px;">QUICK PROJECT BRIEF (PROTECTED &middot; PRE-FILLED MESSAGE)</div>
+          <div class="hp-field" aria-hidden="true">
+            <label for="brief-hp">Leave this field blank</label>
+            <input id="brief-hp" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="brief-name" class="field-label mono">NAME / COMPANY (MAX 80)</label>
+            <input id="brief-name" name="name" type="text" maxlength="80" class="field-input" placeholder="e.g. Dr. Ahmed / Cairo Clinic" autocomplete="name">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="brief-scope" class="field-label mono">SCOPE</label>
+              <select id="brief-scope" name="scope" class="field-input">
+                <option value="Mobile App + Backend MVP">Mobile App + Backend MVP</option>
+                <option value="Paymob / InstaPay / WhatsApp Integration">Paymob / InstaPay / WhatsApp Integration</option>
+                <option value="Backend Optimization / Concurrency / Algorithm">Backend Optimization / Algorithm</option>
+                <option value="Agency Subcontract / Freelance Bench">Agency Subcontract / Bench</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="brief-timeline" class="field-label mono">TIMELINE</label>
+              <select id="brief-timeline" name="timeline" class="field-input">
+                <option value="Within 1–2 weeks">1&ndash;2 weeks</option>
+                <option value="3–4 weeks">3&ndash;4 weeks</option>
+                <option value="1–2 months">1&ndash;2 months</option>
+                <option value="Flexible / Exploring">Flexible</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="brief-notes" class="field-label mono">PROJECT SUMMARY (MAX 600)</label>
+            <textarea id="brief-notes" name="notes" rows="3" maxlength="600" class="field-input" placeholder="Short description of the app, API, or bottleneck..."></textarea>
+          </div>
+          <label class="human-check mono" for="brief-human">
+            <input id="brief-human" type="checkbox">
+            <span>I confirm this is a genuine project inquiry (anti-spam check)</span>
+          </label>
+          <div id="brief-status" class="brief-status mono" role="status" aria-live="polite"></div>
+          <div class="showcase-actions">
+            <button type="button" id="send-whatsapp-btn" class="btn-invert mono">OPEN IN WHATSAPP &nearr;</button>
+            <button type="button" id="send-email-btn" class="btn-outline mono">OPEN IN EMAIL &nearr;</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- INTERACTIVE PREVIEW STUDIO MODAL -->
+  <div id="preview-backdrop" class="preview-backdrop" hidden></div>
+  <div
+    id="preview-modal"
+    class="preview-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Interactive system preview studio"
+    hidden
+  >
+    <div class="preview-header">
+      <div class="preview-tabs mono" role="tablist" aria-label="Switch live demo">
+        <button type="button" class="preview-tab is-active" role="tab" aria-selected="true" data-preview-tab="meridian">01 MERIDIAN</button>
+        <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview-tab="clinic">02 CLINIC OS</button>
+        <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview-tab="pilates">03 PILATES OS</button>
+      </div>
+      <div class="preview-header-right mono">
+        <span id="preview-status" class="preview-status">ENGINE READY</span>
+        <button type="button" id="preview-reset" class="mono-btn" aria-label="Reset active demo">RESET</button>
+        <a id="preview-repo-link" class="mono-btn" href="https://github.com/zikas1208h/meridian-freight" target="_blank" rel="noopener noreferrer">REPO &nearr;</a>
+        <button type="button" id="preview-close" class="mono-btn" aria-label="Close interactive preview">ESC &times;</button>
+      </div>
+    </div>
+
+    <div class="preview-body">
+      <div id="preview-stage" class="preview-stage"></div>
+      <aside class="preview-telemetry mono" aria-label="Backend telemetry log">
+        <div class="telemetry-head">
+          <span><span class="live-dot" aria-hidden="true"></span> LIVE STREAM <span id="preview-log-count" class="log-count">0</span></span>
+          <button type="button" id="preview-clear-log" class="telemetry-clear mono">CLEAR</button>
+        </div>
+        <div class="telemetry-filters" role="group" aria-label="Filter telemetry log">
+          <button type="button" class="filter-pill is-active" data-log-filter="all">ALL</button>
+          <button type="button" class="filter-pill" data-log-filter="engine">ENGINE</button>
+          <button type="button" class="filter-pill" data-log-filter="security">SEC</button>
+          <button type="button" class="filter-pill" data-log-filter="alert">ALERTS</button>
+        </div>
+        <div id="preview-log" class="preview-log" role="log" aria-live="polite"></div>
+        <div class="telemetry-hint muted">KEYS: [1] [2] [3] SWITCH &middot; [R] RESET &middot; [ESC] CLOSE</div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- MINIMAL MONOCHROME FOOTER -->
+  <footer class="site-footer mono">
+    <div class="footer-left">
+      <a href="#systems">SYSTEMS</a>
+      <a href="#repositories">WORK</a>
+      <a href="#services">SERVICES</a>
+      <a href="#contact">CONTACT</a>
+    </div>
+    <div class="footer-center muted">
+      &copy; MAZEN HOSSAM &middot; CAIRO, EGYPT &middot; <button type="button" class="footer-mail footer-btn mono" data-contact-action="email">CONTACT VIA EMAIL</button>
+    </div>
+    <div class="footer-right">
+      <a href="https://github.com/zikas1208h" target="_blank" rel="noopener noreferrer">GITHUB</a>
+      <a href="https://www.linkedin.com/in/mazen-hosam-441a562bb/" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+      <a href="#top">TOP &uarr;</a>
+    </div>
+  </footer>
+</body>
+</html>
